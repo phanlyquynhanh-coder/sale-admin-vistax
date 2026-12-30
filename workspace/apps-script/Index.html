@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><meta charset="utf-8"><base target="_top"></head>
+<body>
+<div id="boot" style="font:15px system-ui;padding:40px;color:#75626b">Đang tải VistaX Workspace…</div>
+<script>
+// Giao diện tải từ GitHub Pages; dữ liệu đi qua google.script.run (Code.gs)
+(async function () {
+  var A = 'https://phanlyquynhanh-coder.github.io/sale-admin-vistax/workspace/', v = '?v=' + Math.floor(Date.now() / 60000);
+  try {
+    var t = await Promise.all(['index.html', 'storage.js'].map(async function (f) { var r = await fetch(A + f + v); if (!r.ok) throw new Error(f + ' ' + r.status); return r.text(); }));
+    var d = new DOMParser().parseFromString(t[0], 'text/html');
+    var js = [].map.call(d.querySelectorAll('script:not([src])'), function (s) { return s.textContent; });
+    d.querySelectorAll('script').forEach(function (s) { s.remove(); });
+    d.head.querySelectorAll('style,link[rel=stylesheet]').forEach(function (e) { document.head.appendChild(document.importNode(e, true)); });
+    document.body.innerHTML = d.body.innerHTML;
+    // liên kết trong trang (#...) phải ở lại khung này, không mở ra ngoài
+    document.addEventListener('click', function (e) { var a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); location.hash = a.getAttribute('href').slice(1); } });
+    [t[1]].concat(js).forEach(function (c) { var s = document.createElement('script'); s.textContent = c; document.body.appendChild(s); });
+  } catch (e) { document.body.textContent = 'Không tải được giao diện từ GitHub Pages: ' + e.message; }
+})();
+</script>
+</body>
+</html>
